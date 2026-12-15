@@ -36,7 +36,7 @@ LLM_PRESETS: List[Dict[str, Any]] = [
         "name": "Atlas Cloud",
         "base_url": "https://api.atlascloud.ai/v1",
         "model": "deepseek-ai/deepseek-v4-pro",
-        "api_key_url": "https://www.atlascloud.ai/console/api-keys",
+        "api_key_url": "https://www.atlascloud.ai/console/api-keys?utm_source=github&utm_medium=link&utm_campaign=Pixelle-Video",
     },
     {
         "name": "Claude",
