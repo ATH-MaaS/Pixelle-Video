@@ -34,6 +34,7 @@ class APIProviderMediaService:
             "doubao-seedream-4-5-251128",
             "doubao-seedream-4-0-250828",
         ],
+        "pixelrouter": ["auto-image"],
     }
 
     VIDEO_MODELS = {
@@ -59,9 +60,20 @@ class APIProviderMediaService:
             "seedance-1-0-pro",
             "seedance-1-0-lite",
         ],
+        "pixelrouter": ["auto-video"],
     }
 
     VIDEO_MODEL_CAPABILITIES: dict[tuple[str, str], dict[str, Any]] = {
+        ("pixelrouter", "auto-video"): {
+            "ability_type": "text_to_video",
+            "ability_types": ["text_to_video"],
+            "adapter_ability_types": ["text_to_video"],
+            "input_modalities": ["text"],
+            "adapter_input_modalities": ["text"],
+            "source_urls": ["https://pixelrouter.ai/docs"],
+            "api_contract_verified": False,
+            "contract_issues": ["Duration and aspect ratio depend on the selected model."],
+        },
         ("dashscope", "wan2.7-t2v"): {
             "ability_type": "text_to_video",
             "ability_types": ["text_to_video", "native_audio", "multi_shot"],
@@ -439,6 +451,18 @@ class APIProviderMediaService:
         provider = info["provider"]
         model = info["model"]
         resolved_media_type = info.get("media_type") or media_type
+
+        if provider == "pixelrouter":
+            from .api_services.pixelrouter import create_file
+
+            if image_path or any(value for key, value in params.items()
+                                 if key.startswith(("image_", "reference_", "last_image", "first_clip", "audio_path"))):
+                raise ValueError("Pixel Router Auto workflows accept text only")
+            path, seconds = await asyncio.to_thread(
+                create_file, resolved_media_type, prompt, self._ratio(width, height),
+                output_path, self._save_dir(output_path, resolved_media_type), duration,
+            )
+            return MediaResult(media_type=resolved_media_type, url=path, duration=seconds)
 
         if resolved_media_type == "image":
             image_paths = params.pop("image_paths", None)
