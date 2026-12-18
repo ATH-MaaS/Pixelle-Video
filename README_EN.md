@@ -467,3 +467,9 @@ This project is released under the Apache License 2.0. For details, please see t
 ## ⭐ Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=AIDC-AI/Pixelle-Video&type=Date)](https://star-history.com/#AIDC-AI/Pixelle-Video&Date)
+
+## Optional Pixel Router workflows
+
+Set `PIXELROUTER_API_KEY` on the server, then select `api/pixelrouter/auto-image` or `api/pixelrouter/auto-video`. Both accept text only. The adapter selects portrait, square or landscape from the dimensions. Live video requests use whole seconds (default 5). The model determines resolution.
+
+A sandbox key returns saved samples. Live keys send prompts to Pixel Router and the selected provider and charge your balance. Set `PIXELROUTER_IMAGE_MAX_USD` (default 0.25) and `PIXELROUTER_VIDEO_MAX_USD` (default 2) to cap each output. Multi-scene projects can incur multiple charges. Check activity after a timeout before retrying.
