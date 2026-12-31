@@ -235,7 +235,7 @@ async def split_narration_script(
             # Only strip leading/trailing whitespace, preserve internal newlines
             cleaned = para.strip()
             if cleaned:
-                narrations.append(para)
+                narrations.append(cleaned)
         logger.info(f"✅ Split script into {len(narrations)} segments (by paragraph)")
     
     elif split_mode == "line":
